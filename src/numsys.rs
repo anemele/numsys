@@ -2,8 +2,8 @@ use crate::seqmap::{SeqMap, SeqMapError};
 use num_bigint::BigUint;
 use num_traits::ToPrimitive;
 
-// pub const DEFAULT_CHARSET: &str = "0123456789abcdefghijklmnopqrstuvwxyz";
-const DEFAULT_CHARSET: &str = "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+// const DEFAULT_CHARSET: &str = "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+const DEFAULT_CHARSET: &str = "0123456789abcdefghijklmnopqrstuvwxyz";
 const MINUMUM_BASE: usize = 2;
 
 pub struct NumSys {

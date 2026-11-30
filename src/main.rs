@@ -17,11 +17,11 @@ struct Args {
     from_base: usize,
 
     #[argh(option, short = 'c')]
-    /// charset, default [0-9A-Z]
+    /// charset, default [0-9a-z]
     charset: Option<String>,
 
     #[argh(positional)]
-    /// if not provided, read from stdin
+    /// read file or stdin
     file: Option<String>,
 }
 
