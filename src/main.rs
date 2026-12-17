@@ -1,5 +1,5 @@
 use argh::FromArgs;
-use numsys::NumSys;
+use numsys::{NumSys, NumSysError};
 use std::fs;
 use std::io;
 use std::io::BufRead;
@@ -36,23 +36,14 @@ fn read_file(path: Option<&str>) -> Box<dyn BufRead> {
     Box::new(io::stdin().lock())
 }
 
-fn main() {
+fn run() -> Result<(), NumSysError> {
     let args: Args = argh::from_env();
 
     let ns = match args.charset {
         None => NumSys::default(),
-        Some(s) => match NumSys::new(&s) {
-            Ok(ns) => ns,
-            Err(e) => {
-                eprintln!("{}", e);
-                return;
-            }
-        },
+        Some(s) => NumSys::new(&s)?,
     };
-    if let Err(e) = ns.check_base(args.from_base, args.to_base) {
-        eprintln!("{}", e);
-        return;
-    }
+    ns.check_base(args.from_base, args.to_base)?;
 
     read_file(args.file.as_deref())
         .lines()
@@ -66,4 +57,12 @@ fn main() {
                 }
             },
         );
+
+    Ok(())
+}
+
+fn main() {
+    if let Err(e) = run() {
+        eprintln!("{}", e);
+    }
 }
