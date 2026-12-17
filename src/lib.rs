@@ -141,7 +141,7 @@ mod tests {
             42u32.into()
         );
         assert_eq!(
-            numsys.convert_to_decimal("ABCD", 16).unwrap(),
+            numsys.convert_to_decimal("abcd", 16).unwrap(),
             43981u32.into()
         );
     }
@@ -151,7 +151,7 @@ mod tests {
         let numsys = NumSys::default();
         assert!(numsys.convert_to_decimal("1234", 2).is_err());
         assert!(numsys.convert_to_decimal("101010", 1).is_err());
-        assert!(numsys.convert_to_decimal("ABCD", 10).is_err());
+        assert!(numsys.convert_to_decimal("abcd", 10).is_err());
     }
 
     #[test]
@@ -159,7 +159,7 @@ mod tests {
         let numsys = NumSys::default();
         assert_eq!(numsys.convert_to_str(1234u32.into(), 10).unwrap(), "1234");
         assert_eq!(numsys.convert_to_str(42u32.into(), 2).unwrap(), "101010");
-        assert_eq!(numsys.convert_to_str(43981u32.into(), 16).unwrap(), "ABCD");
+        assert_eq!(numsys.convert_to_str(43981u32.into(), 16).unwrap(), "abcd");
     }
 
     #[test]
@@ -184,7 +184,7 @@ mod tests {
         let numsys = NumSys::default();
         assert_eq!(numsys.convert("1234", 10, 2).unwrap(), "10011010010");
         assert_eq!(numsys.convert("101010", 2, 10).unwrap(), "42");
-        assert_eq!(numsys.convert("ABCD", 16, 10).unwrap(), "43981");
+        assert_eq!(numsys.convert("abcd", 16, 10).unwrap(), "43981");
     }
 
     #[test]
@@ -192,7 +192,7 @@ mod tests {
         let numsys = NumSys::default();
         assert!(numsys.convert("1234", 2, 10).is_err());
         assert!(numsys.convert("101010", 1, 10).is_err());
-        assert!(numsys.convert("ABCD", 10, 16).is_err());
+        assert!(numsys.convert("abcd", 10, 16).is_err());
     }
 
     #[test]
